@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How It Works - Resurrection Empowerment</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#36e27b","secondary": "#3b82f6","accent": "#00f0ff","background-light": "#f0f4f8",
+                        "background-dark": "#0a1120", 
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-surface": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    backgroundImage: {
+                        'hero-glow': 'radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25) 0%, rgba(10, 17, 32, 0) 70%)',
+                        'green-glow': 'radial-gradient(circle at 100% 50%, rgba(54, 226, 123, 0.15) 0%, rgba(10, 17, 32, 0) 60%)',
+                        'card-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1120; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6; 
+        }.glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 8px 40px 0 rgba(59, 130, 246, 0.15);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+        }
+        .neon-text-green {
+            text-shadow: 0 0 10px rgba(54, 226, 123, 0.6);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }.timeline-line {
+            background: linear-gradient(to bottom, #3b82f6, #36e27b);
+        }input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            border: 2px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 2px;
+            background-image: linear-gradient(to right, #3b82f6, #36e27b);
+        }
+        .illustration-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-x-hidden selection:bg-secondary selection:text-white">
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-0 left-0 w-full h-[800px] bg-hero-glow"></div>
+<div class="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-green-glow rounded-full blur-[120px] opacity-40"></div>
+<div class="absolute bottom-0 left-[-10%] w-[500px] h-[500px] bg-blue-900/30 rounded-full blur-[100px]"></div>
+</div>
+<div class="relative z-10 flex flex-col min-h-screen">
+<div class="w-full flex justify-center sticky top-0 z-50 transition-all duration-300 backdrop-blur-xl border-b border-white/5 bg-[#0a1120]/80">
+<div class="flex h-full grow flex-col max-w-[1280px]">
+<header class="flex items-center justify-between whitespace-nowrap px-6 py-4 lg:px-10">
+<div class="flex items-center gap-3 text-white group cursor-pointer">
+<div class="size-9 text-secondary group-hover:text-primary transition-colors duration-300 flex items-center justify-center bg-white/5 rounded-full border border-white/10">
+<span class="material-symbols-outlined !text-[24px]">savings</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-wide">Resurrection <span class="text-secondary group-hover:text-primary transition-colors">Empowerment</span></h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-8">
+<a class="text-gray-400 hover:text-white text-sm font-medium transition-colors" href="#">Home</a>
+<a class="text-secondary neon-text-blue text-sm font-bold relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-secondary after:rounded-full" href="#">How It Works</a>
+<a class="text-gray-400 hover:text-white text-sm font-medium transition-colors" href="#">About Us</a>
+<a class="text-gray-400 hover:text-white text-sm font-medium transition-colors" href="#">Login</a>
+</nav>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-gradient-to-r from-secondary to-primary hover:from-blue-400 hover:to-green-300 transition-all text-white text-sm font-bold shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+<span class="truncate">Join Now</span>
+</button>
+</div>
+<div class="md:hidden text-white p-2 glass-card rounded-lg">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</header>
+</div>
+</div>
+<section class="flex flex-col items-center justify-center py-20 px-4 relative overflow-hidden">
+<div class="max-w-[1000px] w-full flex flex-col items-center text-center gap-8 z-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card bg-secondary/10 border-secondary/30 text-secondary text-xs font-semibold uppercase tracking-wider mb-2 animate-pulse-slow">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Seamless Weekly Contributions
+        </div>
+<h1 class="text-white text-4xl md:text-7xl font-black leading-tight tracking-tight">
+            How <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-blue-400 to-primary neon-text-blue">Resurrection</span> Works
+        </h1>
+<p class="text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed">
+            We've reimagined the traditional <span class="text-white font-semibold">Ajo/Esusu</span> system for the digital age. Secure your future with automated weekly savings, transparent tracking, and guaranteed payouts.
+        </p>
+<div class="relative w-full max-w-4xl h-64 md:h-80 mt-8 perspective-1000">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative w-full h-full flex items-center justify-center illustration-float">
+<div class="w-32 h-32 rounded-full bg-gradient-to-br from-secondary to-blue-900 border-4 border-white/10 shadow-[0_0_50px_rgba(59,130,246,0.5)] z-20 flex items-center justify-center backdrop-blur-xl">
+<span class="material-symbols-outlined text-6xl text-white">hub</span>
+</div>
+<div class="absolute w-[280px] h-[280px] border border-secondary/20 rounded-full animate-[spin_10s_linear_infinite]">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#0a1120] border border-primary text-primary rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(54,226,123,0.4)]">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+</div>
+<div class="absolute w-[450px] h-[450px] border border-primary/20 rounded-full animate-[spin_15s_linear_infinite_reverse]">
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-12 h-12 bg-[#0a1120] border border-secondary text-secondary rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+</div>
+</div>
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-10 px-4 md:px-10 flex justify-center -mt-10 relative z-20">
+<div class="max-w-[1100px] w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+<div class="w-14 h-14 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+</div>
+<div>
+<p class="text-3xl font-bold text-white">100%</p>
+<p class="text-gray-400 text-sm">Payment Guaranteed</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+<div class="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<div>
+<p class="text-3xl font-bold text-white">24h</p>
+<p class="text-gray-400 text-sm">Quick Settlement</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl flex items-center gap-4 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+<div class="w-14 h-14 rounded-xl bg-blue-400/20 flex items-center justify-center text-blue-300 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div>
+<p class="text-3xl font-bold text-white">AES-256</p>
+<p class="text-gray-400 text-sm">Bank-Grade Security</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 flex flex-col items-center bg-[#0a1120]">
+<div class="max-w-[800px] w-full mb-16 text-center">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Your Journey to <span class="text-primary">Financial Freedom</span></h2>
+<p class="text-gray-400 text-lg">Follow our simple 4-step process to start building wealth. From registration to payout, we've automated the hard parts.</p>
+</div>
+<div class="max-w-[1000px] w-full relative">
+<div class="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-[3px] timeline-line md:-translate-x-1/2 z-0 opacity-20"></div>
+<div class="flex flex-col gap-20 relative z-10">
+<div class="flex flex-col md:flex-row items-center gap-8 group">
+<div class="flex-1 md:text-right md:pr-12 order-2 md:order-1">
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-secondary md:border-l-0 md:border-r-4 md:border-r-secondary hover:border-secondary transition-colors duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h3 class="text-2xl font-bold text-white mb-3 flex items-center justify-start md:justify-end gap-2">
+<span class="md:hidden text-secondary">01.</span> Account Setup
+                        </h3>
+<p class="text-gray-400 leading-relaxed">Create your free account in seconds. Verify your identity with BVN to unlock higher tiers. Link your local Naira bank card for seamless automated deductions.</p>
+<div class="mt-4 flex gap-2 justify-start md:justify-end">
+<span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-mono text-gray-400 border border-white/5">KYC Verified</span>
+<span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-mono text-gray-400 border border-white/5">Secure Link</span>
+</div>
+</div>
+</div>
+<div class="relative flex items-center justify-center shrink-0 order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-[#0a1120] border-4 border-secondary shadow-[0_0_20px_rgba(59,130,246,0.5)] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">person_add</span>
+</div>
+</div>
+<div class="flex-1 md:pl-12 order-3 hidden md:flex items-center">
+<span class="text-8xl font-black text-white/5 select-none">01</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 group">
+<div class="flex-1 md:pr-12 order-3 md:order-1 hidden md:flex items-center justify-end">
+<span class="text-8xl font-black text-white/5 select-none">02</span>
+</div>
+<div class="relative flex items-center justify-center shrink-0 order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-[#0a1120] border-4 border-[#2563eb] group-hover:border-primary transition-colors shadow-[0_0_20px_rgba(37,99,235,0.3)] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">calendar_month</span>
+</div>
+</div>
+<div class="flex-1 md:pl-12 order-2 md:order-3">
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-[#2563eb] hover:border-primary transition-colors duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h3 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+<span class="md:hidden text-[#2563eb]">02.</span> Choose Contribution Plan
+                        </h3>
+<p class="text-gray-400 leading-relaxed">Select a weekly contribution amount that fits your budget (e.g., ₦5k, ₦10k, ₦50k). Our system locks you into a 12-week cycle with other verified contributors.</p>
+<div class="mt-4 grid grid-cols-3 gap-2">
+<div class="text-center p-2 bg-white/5 rounded text-xs">
+<span class="block text-gray-500">Weekly</span>
+<span class="font-bold text-white">₦5k+</span>
+</div>
+<div class="text-center p-2 bg-white/5 rounded text-xs">
+<span class="block text-gray-500">Cycle</span>
+<span class="font-bold text-white">12 Wks</span>
+</div>
+<div class="text-center p-2 bg-white/5 rounded text-xs">
+<span class="block text-gray-500">Interest</span>
+<span class="font-bold text-primary">Up to 15%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 group">
+<div class="flex-1 md:text-right md:pr-12 order-2 md:order-1">
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-primary md:border-l-0 md:border-r-4 md:border-r-primary hover:border-primary transition-colors duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h3 class="text-2xl font-bold text-white mb-3 flex items-center justify-start md:justify-end gap-2">
+<span class="md:hidden text-primary">03.</span> Manage &amp; Track
+                        </h3>
+<p class="text-gray-400 leading-relaxed">Monitor your contributions in real-time via your dashboard. Enable auto-debit to never miss a week. Watch your interest accrue as the cycle progresses.</p>
+<div class="mt-4 flex gap-3 justify-start md:justify-end items-center">
+<div class="h-1.5 w-32 bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 animate-pulse"></div>
+</div>
+<span class="text-xs text-primary font-bold">In Progress</span>
+</div>
+</div>
+</div>
+<div class="relative flex items-center justify-center shrink-0 order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-[#0a1120] border-4 border-primary shadow-[0_0_20px_rgba(54,226,123,0.5)] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">monitoring</span>
+</div>
+</div>
+<div class="flex-1 md:pl-12 order-3 hidden md:flex items-center">
+<span class="text-8xl font-black text-white/5 select-none">03</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 group">
+<div class="flex-1 md:pr-12 order-3 md:order-1 hidden md:flex items-center justify-end">
+<span class="text-8xl font-black text-white/5 select-none">04</span>
+</div>
+<div class="relative flex items-center justify-center shrink-0 order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-[#0a1120] border-4 border-white shadow-[0_0_30px_rgba(255,255,255,0.3)] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">celebration</span>
+</div>
+</div>
+<div class="flex-1 md:pl-12 order-2 md:order-3">
+<div class="glass-card p-8 rounded-3xl border-l-4 border-l-white bg-gradient-to-br from-white/5 to-transparent relative overflow-hidden">
+<h3 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+<span class="md:hidden text-white">04.</span> Collect Payout
+                        </h3>
+<p class="text-gray-300 leading-relaxed mb-4">Upon cycle completion, your total contribution plus earned interest is automatically credited to your wallet. Withdraw to your bank instantly or reinvest.</p>
+<button class="text-sm font-bold text-[#0a1120] bg-white hover:bg-gray-200 px-6 py-3 rounded-full transition-colors flex items-center gap-2 w-max">
+                            Start Earning Now
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 px-4 flex justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-b from-[#0a1120] to-[#0f172a] -z-10"></div>
+<div class="max-w-[960px] w-full glass-card rounded-[2rem] p-8 md:p-14 border-secondary/20 relative overflow-hidden shadow-2xl">
+<div class="absolute -top-20 -right-20 w-[300px] h-[300px] bg-secondary/20 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-20 -left-20 w-[300px] h-[300px] bg-primary/10 rounded-full blur-[80px]"></div>
+<div class="flex flex-col md:flex-row gap-12 relative z-10">
+<div class="flex-1 flex flex-col justify-center">
+<div class="inline-flex items-center gap-2 mb-4">
+<span class="w-8 h-[2px] bg-primary"></span>
+<span class="text-primary font-bold uppercase tracking-widest text-sm">ROI Calculator</span>
+</div>
+<h2 class="text-4xl font-bold text-white mb-4">Visualize Your <br/><span class="text-secondary neon-text-blue">Growth</span></h2>
+<p class="text-gray-400 mb-10 leading-relaxed">
+                    Adjust the slider to simulate your weekly contributions. See exactly how much you can expect to withdraw after a 12-week cycle.
+                </p>
+<div class="flex flex-col gap-8">
+<div>
+<div class="flex justify-between items-end mb-4">
+<label class="text-sm font-medium text-gray-300">Weekly Contribution</label>
+<div class="text-3xl font-bold text-white">₦25,000</div>
+</div>
+<input class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-700" max="100000" min="5000" step="1000" type="range" value="25000"/>
+<div class="flex justify-between text-xs text-gray-500 font-mono mt-2">
+<span>₦5k</span>
+<span>₦100k</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-gradient-to-br from-white/5 to-white/0 rounded-3xl p-8 border border-white/10 flex flex-col gap-6 backdrop-blur-sm">
+<div class="flex justify-between items-center pb-4 border-b border-white/5">
+<div>
+<span class="text-gray-400 text-xs uppercase tracking-wider block mb-1">Cycle Duration</span>
+<span class="text-white font-bold text-lg">12 Weeks</span>
+</div>
+<div class="text-right">
+<span class="text-gray-400 text-xs uppercase tracking-wider block mb-1">Interest Rate</span>
+<span class="text-primary font-bold text-lg text-shadow-green">12%</span>
+</div>
+</div>
+<div class="py-2">
+<div class="flex justify-between items-center mb-2">
+<span class="text-gray-400">Total Contribution</span>
+<span class="text-white font-medium">₦300,000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-gray-400">Interest Earned</span>
+<span class="text-primary font-medium">+₦36,000</span>
+</div>
+</div>
+<div class="bg-[#0a1120]/60 rounded-xl p-6 border border-white/5 text-center mt-auto">
+<span class="text-gray-400 text-sm mb-2 block">Total Payout</span>
+<span class="text-5xl font-black text-white tracking-tight neon-text-green">₦336,000</span>
+</div>
+<button class="w-full py-4 rounded-xl bg-secondary hover:bg-blue-600 text-white font-bold transition-all shadow-lg shadow-blue-900/20">
+                    Start This Plan
+                </button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-[#0a1120] border-t border-white/5">
+<div class="max-w-[1280px] mx-auto px-4 md:px-10">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-bold text-white mb-4">Supported Payment Methods</h2>
+<p class="text-gray-400">We integrate with Nigeria's most reliable payment gateways.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6 md:gap-12 opacity-80">
+<div class="flex items-center gap-3 bg-white/5 px-6 py-4 rounded-xl border border-white/5 hover:border-secondary/50 hover:bg-white/10 transition-all cursor-default">
+<span class="material-symbols-outlined text-yellow-500 text-3xl">credit_card</span>
+<span class="text-white font-bold text-lg">Mastercard</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 px-6 py-4 rounded-xl border border-white/5 hover:border-secondary/50 hover:bg-white/10 transition-all cursor-default">
+<span class="material-symbols-outlined text-blue-500 text-3xl">credit_card</span>
+<span class="text-white font-bold text-lg">Visa</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 px-6 py-4 rounded-xl border border-white/5 hover:border-secondary/50 hover:bg-white/10 transition-all cursor-default">
+<span class="material-symbols-outlined text-green-500 text-3xl">account_balance</span>
+<span class="text-white font-bold text-lg">Bank Transfer</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 px-6 py-4 rounded-xl border border-white/5 hover:border-secondary/50 hover:bg-white/10 transition-all cursor-default">
+<span class="material-symbols-outlined text-white text-3xl">smartphone</span>
+<span class="text-white font-bold text-lg">USSD</span>
+</div>
+</div>
+<div class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 items-center glass-card p-10 rounded-3xl border border-primary/20">
+<div>
+<h3 class="text-2xl font-bold text-white mb-4">Security You Can Trust</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-gray-300">All funds are held by insured trustee partners.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-gray-300">256-bit SSL encryption for all data transmission.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-gray-300">Automated payouts mean no human delays.</p>
+</li>
+</ul>
+</div>
+<div class="relative h-48 md:h-full bg-gradient-to-br from-secondary/20 to-primary/10 rounded-2xl flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[120px] text-white/10 absolute rotate-12">shield_lock</span>
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-5xl text-primary mb-2">lock_person</span>
+<p class="font-bold text-white text-lg">100% Secure</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 flex justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-blue-900/10"></div>
+<div class="max-w-[800px] w-full flex flex-col items-center text-center relative z-10">
+<div class="w-20 h-20 rounded-full bg-gradient-to-tr from-secondary to-primary flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(59,130,246,0.6)] animate-float">
+<span class="material-symbols-outlined text-white text-4xl">rocket_launch</span>
+</div>
+<h2 class="text-4xl md:text-6xl font-bold text-white mb-6">Ready to <span class="text-primary">Resurrect</span> Your Finances?</h2>
+<p class="text-gray-400 mb-10 max-w-lg text-lg">Join thousands of Nigerians building wealth weekly. No hidden fees, just guaranteed growth.</p>
+<div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+<button class="flex h-14 px-10 items-center justify-center rounded-full bg-white text-background-dark text-lg font-bold hover:bg-gray-100 hover:scale-105 transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+                Create Free Account
+            </button>
+<button class="flex h-14 px-10 items-center justify-center rounded-full border border-white/20 hover:bg-white/5 text-white text-lg font-medium transition-all">
+                Download App
+            </button>
+</div>
+</div>
+</section>
+<footer class="bg-[#050a14] border-t border-white/5 py-16 px-6 lg:px-10">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between gap-12">
+<div class="flex flex-col gap-6 md:max-w-xs">
+<div class="flex items-center gap-2 text-white">
+<div class="size-8 text-secondary flex items-center justify-center border border-white/10 rounded-full bg-white/5">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<h2 class="text-white text-lg font-bold">Resurrection Empowerment</h2>
+</div>
+<p class="text-gray-500 text-sm leading-relaxed">
+                Empowering financial growth through community-driven weekly contributions. Secured by top-tier financial partners.
+            </p>
+<div class="flex gap-4 mt-2">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-secondary transition-colors" href="#">
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-secondary transition-colors" href="#">
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-secondary transition-colors" href="#">
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 2.373c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+<div class="flex flex-wrap gap-12 lg:gap-20">
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold text-sm uppercase tracking-wider">Product</h4>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">How It Works</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Pricing &amp; Rates</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Security</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Testimonials</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold text-sm uppercase tracking-wider">Support</h4>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Help Center</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Contact Us</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-gray-400 text-sm hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left text-gray-600 text-sm">
+<p>© 2023 Resurrection Empowerment. All rights reserved.</p>
+<p class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+            System Operational
+        </p>
+</div>
+</footer>
+</div>
+
+</body></html>

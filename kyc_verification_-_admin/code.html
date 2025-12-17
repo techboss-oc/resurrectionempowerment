@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KYC Verification - Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full flex-row overflow-hidden">
+<!-- Sidebar -->
+<div class="hidden lg:flex w-72 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111722]">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 px-2 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzYOKMTMIkvIjt-OWZhTRNYk48CZm7ukCsmgQRydDqZzyUpsEjU-NIk4O_AaYaapTSbwlpr1skrgMSnJV--Fmow8K812uhLsd4gkjMWVivW1ruhVbaCYAwAVFNs8uBdNB6zKLF_zbl1ChkQOvdfqIrJZNv8OYIlQG-cuWdIXhHypwr1pvw_JNVFcq1lF6BED5Z7ytPq8caug_vCafMH6_TQWhc9dcKXkoyBcjBptcF0LMFzv5njVE9dg59r7Tbfs-klM3lCBsVHR4e");'></div>
+<div class="flex flex-col justify-center">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">Resurrection Admin</h1>
+<p class="text-slate-500 dark:text-[#92a4c9] text-xs font-normal leading-normal">Super Admin</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#232f48] cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#92a4c9]">dashboard</span>
+<p class="text-slate-700 dark:text-[#92a4c9] text-sm font-medium leading-normal">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#232f48] cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#92a4c9]">group</span>
+<p class="text-slate-700 dark:text-[#92a4c9] text-sm font-medium leading-normal">Users</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#232f48] cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#92a4c9]">account_balance_wallet</span>
+<p class="text-slate-700 dark:text-[#92a4c9] text-sm font-medium leading-normal">Contributions</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-[#232f48] cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-white">verified_user</span>
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">KYC Requests</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#232f48] cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#92a4c9]">settings</span>
+<p class="text-slate-700 dark:text-[#92a4c9] text-sm font-medium leading-normal">Settings</p>
+</div>
+</div>
+</div>
+<div class="px-3 py-2">
+<button class="flex items-center gap-3 text-slate-500 dark:text-[#92a4c9] hover:text-slate-900 dark:hover:text-white transition-colors w-full">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-1 flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Top Navigation / Breadcrumbs -->
+<header class="flex-none px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111722] z-10">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm">
+<a class="text-slate-500 dark:text-[#92a4c9] hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-slate-400 dark:text-[#92a4c9] material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-slate-500 dark:text-[#92a4c9] hover:text-primary transition-colors" href="#">KYC</a>
+<span class="text-slate-400 dark:text-[#92a4c9] material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">Review Request #8291</span>
+</div>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">KYC Verification</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-bold border border-orange-200 dark:border-orange-800 uppercase tracking-wide">
+                            Pending Review
+                        </span>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex items-center justify-center size-8 rounded-full hover:bg-slate-100 dark:hover:bg-[#232f48] transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#92a4c9]">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Content Area (Split View) -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Panel: Request List (Collapsible on mobile if needed, but here designed for desktop) -->
+<div class="hidden xl:flex w-80 flex-col border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-[#111722]/50 backdrop-blur-sm">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 dark:text-[#92a4c9]">search</span>
+<input class="w-full bg-slate-100 dark:bg-[#1e293b] text-slate-900 dark:text-white border-none rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary text-sm placeholder-slate-500 dark:placeholder-slate-400" placeholder="Search requests..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-3 space-y-2">
+<!-- Active Item -->
+<div class="p-3 rounded-lg bg-primary/5 dark:bg-[#232f48] border border-primary/20 dark:border-[#324467] cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar John Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAt4oh5MMWHOqyEtvoNVOnhB0bUpsiiiFp6nEVZ0a-nGn1VLS8SNSrFCTaQ4vZ8NZz9ZcCwPPOmpAuG6tAicU2YtwGNDBHyjMGMNiEPVJQS0vo5-afuhViq-5Z2UMhR6e1biCnFnjhzCBXHGa3TnWqDpWHVTiVUN3vf7-NqjDmzV8mqg7SoTTgIi8XwF9e03Gsl6msVFLwUpBcbsRKx2FSGhm-igUmfbZNWt9bBV2KKequHrrHsED2VEqW9xbNoHE9pUTB281CPMt_A");'></div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">John Doe</p>
+<p class="text-xs text-slate-500 dark:text-[#92a4c9]">#8291</p>
+</div>
+</div>
+<span class="size-2 rounded-full bg-orange-500 mt-1.5"></span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-500 dark:text-[#92a4c9]">Oct 24, 2023</span>
+<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 font-medium">Low Risk</span>
+</div>
+</div>
+<!-- Inactive Item -->
+<div class="p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-[#192233] border border-transparent hover:border-slate-200 dark:hover:border-[#324467] cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar Sarah Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUKAn40Ra7iElwJD2h9XXI0cbh_N_pa6ChCGIgiG6u1K-quLi35i6uBDlHTAN6-TzSgM84aJ7TYqTMDi9Vo-rv4QGRIt-wGGXY4pw1KwVhVJ6o4PcM-u1UZuBMScm78nTD6BgFOo2IVtddt0Nf8rkohduVaIXB6XIbMKYxjBHYpd9itPjl4FxT98RwIZ4LOpK4Kq8WlUMUdJa-DYYy-KbDJJnVkoTLWoIKratiQ4LbjX3v2iw8yMx6Cx21p8Phi7Gdj42xkjj5U_FB");'></div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Sarah Smith</p>
+<p class="text-xs text-slate-500 dark:text-[#92a4c9]">#8290</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-500 dark:text-[#92a4c9]">Oct 23, 2023</span>
+<span class="px-2 py-0.5 rounded bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 font-medium">Med Risk</span>
+</div>
+</div>
+<!-- Inactive Item -->
+<div class="p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-[#192233] border border-transparent hover:border-slate-200 dark:hover:border-[#324467] cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar Michael Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVC9D2Qjm0eOOMDkOzYJ-ZER5K7clur4J5RxWDJw_28hwqaKpC-e86XOmte0vHaWMsbIHK9dzWsWEgpUiFYiYWoQKnyddo123cgz71IKWN-b9oC7asGCd70eiYHlGLANpStpPo_rcr90mzVWByeMwruBPMP_QqPqCKC5PpFplHwP5vGm18yhUajxeGSmrzsBgX2aivL__vAl-Xx-mVAHa96Gzt0HE7ABUeIKqYr9N672i-NonrLgDBOihn186QyLvGBp-YTUWYu5KD");'></div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Michael Chen</p>
+<p class="text-xs text-slate-500 dark:text-[#92a4c9]">#8289</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-500 dark:text-[#92a4c9]">Oct 23, 2023</span>
+<span class="px-2 py-0.5 rounded bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-medium">High Risk</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Detail View -->
+<div class="flex-1 overflow-y-auto bg-slate-50 dark:bg-[#0f151f]">
+<div class="max-w-6xl mx-auto p-6 space-y-6 pb-24">
+<!-- Profile Header -->
+<div class="bg-white dark:bg-[#1e293b] rounded-xl shadow-sm border border-slate-200 dark:border-[#324467] p-5">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-5">
+<div class="relative">
+<div class="size-20 rounded-full bg-cover bg-center border-2 border-white dark:border-[#324467] shadow-sm" data-alt="Large profile picture of user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOXWsrK7HR-yD0_CdqScdtQ4ARIkJks_PJZJeVQqwJzjSLyVSBGbPjjHtJvCXWaf_GHmYY2XBhiqADSYI4dJBIOraeedtDbz-z8aWEmx49azPk6Y59IeD91qX8t7269qldoKckv1d_mHwKGhv7cGQLFF8p-5vtO5vxW_qYctvFr7KHWKrZUpstOTwpDr_p4IW_5Hnkl27hYcmz56iZwFmFHblExmDrXHUQDEjU8VhqnyFFR9NhJb-mBkz2J7IFPdQt6ncZ07b_o81N");'></div>
+<div class="absolute bottom-0 right-0 p-1 bg-green-500 border-2 border-white dark:border-[#1e293b] rounded-full"></div>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">John Doe</h2>
+<div class="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-slate-500 dark:text-[#92a4c9]">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">mail</span>
+                                                john.doe@example.com
+                                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">call</span>
+                                                +1 (555) 012-3456
+                                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                                                Joined Sep 2023
+                                            </div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2">
+<span class="text-xs uppercase font-bold text-slate-500 dark:text-[#92a4c9] tracking-wider">Risk Score</span>
+<div class="flex gap-1">
+<div class="h-2 w-8 rounded-full bg-green-500"></div>
+<div class="h-2 w-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<div class="h-2 w-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+</div>
+</div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Automated Check: <span class="text-green-600 dark:text-green-400">Passed</span></p>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Identity Documents -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">badge</span>
+                                        Identity Documents
+                                    </h3>
+<button class="text-primary text-sm font-medium hover:underline">Download All</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2 sm:col-span-1 group relative">
+<div class="aspect-[3/2] rounded-lg bg-slate-100 dark:bg-[#1e293b] border border-slate-200 dark:border-[#324467] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Front side of ID card" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqF5a1T7XU-h6VOYyRkldsXg5gYEARBRwVBxYIQsZgCNlqpkMIEBKu33Am6Acbll6ANh76c1F36UDIhf8UE76-RzSQ0KWAtBlPR-4syPP-G64biERuyyrbrmcJ5uX-wSvvtN1PdaqW3SYU5w8NeANA6jqECjYwADvJr_T1GucZkeIffxJOuRIJSCLem2rYsswERMlzjpzgmjkUknrffNXgoaX8IJLEwlJcgMENAP3EJc3m1ZJ79w1MrkhFlAlc01yfIxOcwUotT3LG");'></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-sm"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-sm"><span class="material-symbols-outlined">rotate_right</span></button>
+</div>
+</div>
+<p class="mt-2 text-xs font-medium text-slate-500 dark:text-[#92a4c9] text-center">ID Front</p>
+</div>
+<div class="col-span-2 sm:col-span-1 group relative">
+<div class="aspect-[3/2] rounded-lg bg-slate-100 dark:bg-[#1e293b] border border-slate-200 dark:border-[#324467] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Back side of ID card" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvD_rYh3kzA2X_2R5ACB52nqvnXGKW539NlhE4mgboocFQ6zOeGSv2T_7mkEeyiGnFgAY7C9ZKNL326GUI_RjR1uYVIxDNmFmZO2jxJO8cDPs5DmCbL-y93p_oijpLCqEb0KZuvtqztXWydAj5xditOFEgI4cVQfKbNEuWD_ts2wDI55tn_hsWUGrY4MN_aGbFjgJChVc0CXqHVVqgSxssh-rC-NIu8ADbtQqsbkqOhoflt5OEwQfmmgo325U16rr0XgbCYPPBnmso");'></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-sm"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-sm"><span class="material-symbols-outlined">rotate_right</span></button>
+</div>
+</div>
+<p class="mt-2 text-xs font-medium text-slate-500 dark:text-[#92a4c9] text-center">ID Back</p>
+</div>
+</div>
+<div class="flex gap-4 mt-2">
+<div class="w-1/3 group relative">
+<div class="aspect-square rounded-lg bg-slate-100 dark:bg-[#1e293b] border border-slate-200 dark:border-[#324467] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Selfie of the user for verification" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBt4D53InMKWByFd1DxyCPb8o-414Kc3YZygn8DiIn_KKcueIgHIDf4WTuTibSBKRuTFsjXFc1Oj5NvNg-Im3QlJqIm7ikJqg9oyRfyluDnm7Q0aPi61zsM4nCXxHXN7_kMAoPmFck-WAo8CLbwCD87G4rKucJ2rPAhRljXWVQTAs0cmdPzI1xHNwuBUzetcFevx6Vqqc3fUIabuTh8Mu8YCeTACHuCycXcZytOtbkltwT7Zz5ZYqzyNnigFb8W58owND83IsLBZM9i");'></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-sm"><span class="material-symbols-outlined">zoom_in</span></button>
+</div>
+</div>
+<p class="mt-2 text-xs font-medium text-slate-500 dark:text-[#92a4c9] text-center">Live Selfie</p>
+</div>
+<div class="w-2/3 flex flex-col justify-center gap-3 bg-white dark:bg-[#1e293b] p-4 rounded-lg border border-slate-200 dark:border-[#324467]">
+<div class="flex items-center justify-between">
+<span class="text-sm text-slate-600 dark:text-slate-300">Face Match Confidence</span>
+<span class="text-sm font-bold text-green-600 dark:text-green-400">98.5%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 98.5%"></div>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-[#92a4c9] mt-1">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+                                            Liveness Check Passed
+                                        </div>
+</div>
+</div>
+</div>
+<!-- Extracted Data & Checks -->
+<div class="flex flex-col gap-6">
+<!-- Personal Info Form -->
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">text_fields</span>
+                                        Extracted Data
+                                    </h3>
+<div class="bg-white dark:bg-[#1e293b] rounded-xl border border-slate-200 dark:border-[#324467] p-5">
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-xs font-medium text-slate-500 dark:text-[#92a4c9] mb-1">First Name</label>
+<input class="w-full rounded-lg bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#324467] text-slate-900 dark:text-white text-sm focus:ring-primary focus:border-primary" readonly="" type="text" value="John"/>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-xs font-medium text-slate-500 dark:text-[#92a4c9] mb-1">Last Name</label>
+<input class="w-full rounded-lg bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#324467] text-slate-900 dark:text-white text-sm focus:ring-primary focus:border-primary" readonly="" type="text" value="Doe"/>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-xs font-medium text-slate-500 dark:text-[#92a4c9] mb-1">Date of Birth</label>
+<input class="w-full rounded-lg bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#324467] text-slate-900 dark:text-white text-sm focus:ring-primary focus:border-primary" readonly="" type="text" value="15 Aug 1985"/>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-xs font-medium text-slate-500 dark:text-[#92a4c9] mb-1">ID Number</label>
+<div class="relative">
+<input class="w-full rounded-lg bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#324467] text-slate-900 dark:text-white text-sm focus:ring-primary focus:border-primary pr-10" readonly="" type="text" value="A12345678"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 text-sm cursor-pointer">visibility</span>
+</div>
+</div>
+<div class="col-span-2">
+<label class="block text-xs font-medium text-slate-500 dark:text-[#92a4c9] mb-1">Address</label>
+<input class="w-full rounded-lg bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#324467] text-slate-900 dark:text-white text-sm focus:ring-primary focus:border-primary" readonly="" type="text" value="123 Resurrection Blvd, Empowerment City, CA 90210"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Checklist -->
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+                                        Automated Checks
+                                    </h3>
+<div class="bg-white dark:bg-[#1e293b] rounded-xl border border-slate-200 dark:border-[#324467] divide-y divide-slate-100 dark:divide-[#324467]">
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Sanctions Watchlist</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">CLEAR</span>
+</div>
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-lg">mark_email_read</span>
+</div>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Email Verification</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">VERIFIED</span>
+</div>
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
+<span class="material-symbols-outlined text-lg">home</span>
+</div>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Address Proof</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-bold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">MANUAL REVIEW</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin Notes -->
+<div class="pt-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+                                Admin Notes
+                            </h3>
+<textarea class="w-full rounded-xl bg-white dark:bg-[#1e293b] border-slate-200 dark:border-[#324467] p-4 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:ring-primary focus:border-primary min-h-[100px]" placeholder="Add internal notes about this review decision..."></textarea>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Action Toolbar -->
+<div class="absolute bottom-0 right-0 left-0 xl:left-80 border-t border-slate-200 dark:border-[#324467] bg-white dark:bg-[#1e293b] p-4 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+<div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-[#92a4c9]">
+<span class="material-symbols-outlined text-lg">info</span>
+<span>Reviewing as <strong class="text-slate-700 dark:text-white">Super Admin</strong></span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 font-medium text-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">block</span>
+                                Reject
+                            </button>
+<button class="px-6 py-2.5 rounded-lg border border-slate-200 dark:border-[#324467] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-[#324467] font-medium text-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">forward_to_inbox</span>
+                                Request Changes
+                            </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white hover:bg-blue-600 shadow-lg shadow-blue-500/30 font-bold text-sm transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                                Approve Verification
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

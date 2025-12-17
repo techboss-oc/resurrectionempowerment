@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resurrection Empowerment Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-surface": "rgba(22, 30, 41, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for modern feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101822; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233348; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #136dec; 
+        }
+        
+        .glass-panel {
+            background: rgba(35, 51, 72, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(19, 109, 236, 0.5);
+        }
+        
+        .glow-blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(19,109,236,0.15) 0%, rgba(19,109,236,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden selection:bg-primary selection:text-white">
+<div class="flex h-screen w-full relative">
+<!-- Background Ambient Glows -->
+<div class="glow-blob top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="glow-blob bottom-0 right-0 translate-x-1/3 translate-y-1/3 w-[500px] h-[500px] opacity-50"></div>
+<!-- Sidebar -->
+<aside class="w-64 h-full hidden md:flex flex-col glass-panel z-20 border-r border-glass-border">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold">RE</div>
+<h1 class="text-white text-lg font-bold leading-none tracking-tight">Resurrection <br/><span class="text-primary text-sm font-normal">Empowerment</span></h1>
+</div>
+<nav class="flex-1 px-4 py-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-primary border border-primary/20 shadow-[0_0_15px_rgba(19,109,236,0.2)]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-medium">Wallet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm font-medium">Group Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-glass-border">
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-primary/50" data-alt="User profile avatar showing a smiling young man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDp2_2Wg1ZfLTmAwLBaVyt3ZZ1vRmdEzcFRPh6Peggn1NdQSZTBMb8oGG7eV84Vj8Tu4HYdUTV1yGAaLcFMrtMqQZf3DeHfsn0mEs9mKWI2TbtRH0UCViogHdXP6ymYPaOJQj6HJNmBb1a5QJAG2fOvPWyK2pEaweHVMxm4DWnQKsjgYixGhKQ1lTcBQ1WFaMw9hBD8UUBBGUl9IzCk22J8CBS6O5md21uNJthA5OGaGjkkIkM5QZzgS_MNM75qM7sQzeHIOFlvjPoM");'></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-white text-sm font-bold truncate">Tunde Adebayo</p>
+<p class="text-primary text-xs truncate">Member ID: #RE-882</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative z-10">
+<!-- Top Navbar -->
+<header class="h-20 flex items-center justify-between px-6 md:px-10 border-b border-glass-border bg-[#101822]/80 backdrop-blur-md sticky top-0 z-30">
+<div class="flex flex-col">
+<h2 class="text-white text-xl md:text-2xl font-bold tracking-tight">Dashboard Overview</h2>
+<p class="text-gray-400 text-xs md:text-sm">Welcome back, Tunde. You're on track!</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative flex items-center justify-center size-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+<span class="material-symbols-outlined text-white">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full animate-pulse"></span>
+</button>
+<!-- Mobile Menu Button -->
+<button class="md:hidden flex items-center justify-center size-10 rounded-full bg-white/5 text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-10 scroll-smooth">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<!-- Hero Section: Countdown & Payment -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Main Hero Card -->
+<div class="lg:col-span-8 glass-panel rounded-2xl p-0 overflow-hidden relative group">
+<!-- Background gradient effect -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50"></div>
+<div class="relative p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="flex flex-col gap-4 z-10">
+<div class="flex items-center gap-2">
+<div class="px-2 py-1 rounded bg-orange-500/20 text-orange-400 text-xs font-bold border border-orange-500/20 uppercase tracking-wider">
+                                            Payment Due
+                                        </div>
+<span class="text-gray-400 text-sm">Week 4 Contribution</span>
+</div>
+<div>
+<h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight neon-text">₦ 50,000.00</h1>
+<p class="text-gray-400 mt-2 text-sm">Due for Cycle: <span class="text-white font-medium">Nov - Jan 2024</span></p>
+</div>
+<div class="flex gap-3 mt-2">
+<button class="px-6 py-3 bg-primary hover:bg-primary/90 text-white text-sm font-bold rounded-xl shadow-[0_0_20px_rgba(19,109,236,0.4)] transition-all transform hover:scale-105 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+                                            Pay Now
+                                        </button>
+<button class="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-bold rounded-xl transition-all flex items-center gap-2">
+                                            Details
+                                        </button>
+</div>
+</div>
+<!-- Timer Component -->
+<div class="flex flex-col gap-2 z-10 w-full md:w-auto">
+<p class="text-gray-400 text-xs uppercase tracking-widest text-center md:text-left mb-2">Time Remaining</p>
+<div class="flex gap-3 justify-center md:justify-start">
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-16 rounded-xl bg-[#101822]/80 border border-white/10 flex items-center justify-center shadow-lg">
+<p class="text-white text-xl font-bold">02</p>
+</div>
+<span class="text-gray-500 text-[10px] uppercase">Days</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-16 rounded-xl bg-[#101822]/80 border border-white/10 flex items-center justify-center shadow-lg">
+<p class="text-white text-xl font-bold">04</p>
+</div>
+<span class="text-gray-500 text-[10px] uppercase">Hours</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-16 rounded-xl bg-[#101822]/80 border border-white/10 flex items-center justify-center shadow-lg">
+<p class="text-white text-xl font-bold">12</p>
+</div>
+<span class="text-gray-500 text-[10px] uppercase">Mins</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Progress Bar at bottom of card -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-white/5">
+<div class="h-full bg-gradient-to-r from-primary to-cyan-400 w-[75%] shadow-[0_0_10px_rgba(19,109,236,0.8)]"></div>
+</div>
+</div>
+<!-- Mini Stats / Wallet -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="glass-panel rounded-2xl p-6 h-full flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-gray-400 text-sm">Wallet Balance</p>
+<h3 class="text-2xl font-bold text-white mt-1">₦ 125,400.00</h3>
+</div>
+<div class="size-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 border border-green-500/20">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs font-medium border border-white/10 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span> Top Up
+                                    </button>
+<button class="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs font-medium border border-white/10 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span> Withdraw
+                                    </button>
+</div>
+<!-- Background decoration -->
+<div class="absolute -right-6 -bottom-6 size-32 bg-primary/10 rounded-full blur-2xl"></div>
+</div>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Cycle Progress -->
+<div class="glass-panel rounded-xl p-6 relative">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white font-medium">Cycle Progress</h3>
+<span class="text-primary text-xs font-bold px-2 py-1 bg-primary/10 rounded border border-primary/20">Week 4 of 12</span>
+</div>
+<div class="relative size-32 mx-auto my-4">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-white/5" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary drop-shadow-[0_0_8px_rgba(19,109,236,0.6)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="33, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+<span class="text-2xl font-bold text-white">33%</span>
+</div>
+</div>
+<p class="text-center text-gray-400 text-xs">8 Weeks remaining</p>
+</div>
+<!-- Expected Payout -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-purple-500/20 rounded-lg text-purple-400 border border-purple-500/20">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<h3 class="text-white font-medium">Expected Payout</h3>
+</div>
+<div class="mt-2">
+<p class="text-3xl font-bold text-white">₦ 600,000</p>
+<p class="text-sm text-gray-400 mt-1">Date: <span class="text-white">Feb 14, 2024</span></p>
+</div>
+<div class="mt-6 w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 w-[60%] rounded-full shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+</div>
+</div>
+<!-- Contribution Chart Widget (Visual only) -->
+<div class="glass-panel rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-white font-medium">Consistency</h3>
+<span class="text-green-400 text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 98%</span>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 mt-4 h-32">
+<div class="w-full bg-white/5 rounded-t-sm h-[40%] hover:bg-primary/40 transition-all cursor-pointer relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] px-2 py-1 rounded border border-white/10">W1</div>
+</div>
+<div class="w-full bg-white/5 rounded-t-sm h-[60%] hover:bg-primary/40 transition-all cursor-pointer relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] px-2 py-1 rounded border border-white/10">W2</div>
+</div>
+<div class="w-full bg-white/5 rounded-t-sm h-[55%] hover:bg-primary/40 transition-all cursor-pointer relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] px-2 py-1 rounded border border-white/10">W3</div>
+</div>
+<div class="w-full bg-gradient-to-t from-primary/50 to-primary rounded-t-sm h-[80%] hover:bg-primary transition-all cursor-pointer relative group shadow-[0_0_15px_rgba(19,109,236,0.3)]">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] px-2 py-1 rounded border border-white/10">Now</div>
+</div>
+<div class="w-full bg-white/5 rounded-t-sm h-[0%] border-t border-dashed border-white/20 flex items-center justify-center">
+<span class="text-[10px] text-gray-600">Future</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="glass-panel rounded-2xl p-6 overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-white">Recent Transactions</h3>
+<a class="text-primary text-sm hover:text-white transition-colors" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-gray-400 text-xs uppercase border-b border-white/5">
+<th class="pb-3 pl-2 font-medium">Type</th>
+<th class="pb-3 font-medium">Date</th>
+<th class="pb-3 font-medium">Cycle ID</th>
+<th class="pb-3 font-medium">Status</th>
+<th class="pb-3 pr-2 text-right font-medium">Amount</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="group hover:bg-white/5 transition-colors border-b border-white/5">
+<td class="py-4 pl-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<span class="text-white font-medium">Weekly Contribution</span>
+</div>
+</td>
+<td class="py-4 text-gray-300">Oct 24, 2023</td>
+<td class="py-4 text-gray-400">#CYC-09</td>
+<td class="py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium">
+<span class="size-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                                Active
+                                            </div>
+</td>
+<td class="py-4 pr-2 text-right text-white font-bold">₦ 50,000.00</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors border-b border-white/5">
+<td class="py-4 pl-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-orange-500/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<span class="text-white font-medium">Late Penalty</span>
+</div>
+</td>
+<td class="py-4 text-gray-300">Oct 17, 2023</td>
+<td class="py-4 text-gray-400">#CYC-09</td>
+<td class="py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-medium">
+<span class="size-1.5 rounded-full bg-orange-400"></span>
+                                                Paid Late
+                                            </div>
+</td>
+<td class="py-4 pr-2 text-right text-white font-bold text-red-400">- ₦ 2,000.00</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-4 pl-2">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<span class="text-white font-medium">Weekly Contribution</span>
+</div>
+</td>
+<td class="py-4 text-gray-300">Oct 10, 2023</td>
+<td class="py-4 text-gray-400">#CYC-09</td>
+<td class="py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium">
+<span class="size-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                                Active
+                                            </div>
+</td>
+<td class="py-4 pr-2 text-right text-white font-bold">₦ 50,000.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Trust Footer -->
+<div class="flex justify-center items-center gap-2 py-4 opacity-50">
+<span class="material-symbols-outlined text-[16px] text-gray-400">lock</span>
+<p class="text-xs text-gray-400">Secured with 256-bit SSL Encryption. Resurrection Empowerment © 2024</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Side Panel (Desktop Only) - Cycle Members -->
+<aside class="w-72 hidden xl:flex flex-col border-l border-glass-border bg-[#101822]/80 backdrop-blur-md z-20">
+<div class="p-6 border-b border-glass-border">
+<h3 class="text-white font-bold mb-1">Cycle Members</h3>
+<p class="text-gray-400 text-xs">Group #RE-882 (Week 4)</p>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- Member Item -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-green-500/50" data-alt="Portrait of a smiling woman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAg7w_ou4ocITok9lHY4d5aN6pmuUZ_RGcnhcEsnmp71rr8_QqA_dVS54-Hn1bbwh0k8EUE5rxzmjBOOXncwSpQcbOJfzZH241A_xcpiWze3q6DLAHEB-KrKbWxTVnOl0gFg7WxTTjmm1FNwgtcoFMrxrssJDqtCpIF-YeCj7AfW0XjOEjr3trMOhvgRUmJSPXs7IZwI-9LcsW3Cenx68ElAApSp0iSWGt9uySKexth9jPHgLBz01lRn6AJF8L3p3uJOqUVf2FAGjgX");'></div>
+<div class="flex-1">
+<p class="text-white text-sm font-medium">Amaka U.</p>
+<p class="text-green-400 text-[10px]">Paid • 2 mins ago</p>
+</div>
+</div>
+<!-- Member Item -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-green-500/50" data-alt="Portrait of a man in a suit" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuTS1RrqOdcFVaibTGY-oGXlZAANuujrVHA2KS1si73MOrSoXhe6CihzpLWBAd-tXtTOcG1FkqEVkJNwUooU_CaNFcHKjxCceoDNd9bSJMWwDbbf3QDak0EeQuLYZg-5hm3tU70-obQXn5a7nV_aTATivxBnipZjxB5erYbq1OQk0mfVTKOiOM6mwJn3JytEf2rE_NaWImw08LWA8Ph8T3DuKcUVcQvsSX99Pio_3iK1xjNJimtDrtitm6cwiVFpY3TL06RClzAI6t");'></div>
+<div class="flex-1">
+<p class="text-white text-sm font-medium">David O.</p>
+<p class="text-green-400 text-[10px]">Paid • 1 hour ago</p>
+</div>
+</div>
+<!-- Member Item (Late) -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-orange-500/50 grayscale" data-alt="Portrait of a young woman with braids" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDa1e2QSWsfvQI7aRG6bVAAi34P7yynCXGDm73y3k-OwQCQqzr5HqRQ4rZXdhRMkiSqH-dIX_x_pemDBalYhnusWRTws62WvnMrJlQHb2asT8zXLjB_szQtlToopbNnEUi6blUXXfcfbj4pXv5ikzEFL90rFkgjs_5CeiSgm94O__O0shCYJocxHnrzDg7jw_SEzJ6ZBQpt2ImTdiWrMg7WYjnWK33PGRQ_XMKzyxkAkfxLrTfpi8Fr0k8Iof01N0wyf5MzTYNr3Kih");'></div>
+<div class="flex-1">
+<p class="text-white text-sm font-medium">Chioma K.</p>
+<p class="text-orange-400 text-[10px]">Pending</p>
+</div>
+</div>
+<!-- Member Item -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer border border-transparent hover:border-white/10">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-gray-500/50 grayscale opacity-50" data-alt="Portrait of a serious man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC4gFNenlK_aVTXnJPOIQjabYYUj6Tf9BAuxkz4ZXOKpbsI-ss1oECAKL-9g6-PFLh4WZW-bc4iNMXW7oAtQkQo19cs2lF4UfGCZ62a_DUCftb0WcYwkcMhFS44N1PkwgXdPSYZoyO_7UDt2ScsYk2kI2c_nPRtl2Dhf1lnjhRnquguoipumBHi_qF5PkWGX8JvHdTN9xRN5vdBl6Fac5OP0w8PKzEI8mSyIPZ51cv8IX3x-Sh1ppR02O_AySrhiJmRJh-_lB_M17dr");'></div>
+<div class="flex-1">
+<p class="text-gray-400 text-sm font-medium">Emmanuel J.</p>
+<p class="text-gray-500 text-[10px]">Pending</p>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-glass-border">
+<button class="w-full py-3 rounded-xl border border-white/10 text-sm text-white hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">forum</span> Group Chat
+                </button>
+</div>
+</aside>
+</div>
+</body></html>

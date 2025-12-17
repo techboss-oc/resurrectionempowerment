@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment History - Resurrection Empowerment</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f1520",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-bg": "rgba(30, 41, 59, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'glow-gradient': 'radial-gradient(circle at 50% 0%, rgba(19, 91, 236, 0.15) 0%, rgba(15, 21, 32, 0) 70%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-header {
+            background: rgba(15, 21, 32, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom scrollbar for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden group/design-root">
+<!-- Background Ambient Glow -->
+<div class="fixed inset-0 z-0 pointer-events-none bg-glow-gradient"></div>
+<div class="fixed top-20 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-[400px] h-[400px] bg-teal-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full glass-header">
+<div class="flex items-center justify-between px-6 py-4 lg:px-10 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4 text-white">
+<div class="flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-primary to-blue-700 shadow-[0_0_15px_rgba(19,91,236,0.5)]">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">bolt</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight hidden md:block">Resurrection Empowerment</h2>
+</div>
+<nav class="hidden md:flex items-center gap-1">
+<a class="text-slate-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg text-sm font-medium transition-colors" href="#">Contributions</a>
+<a class="text-white bg-white/10 px-4 py-2 rounded-lg text-sm font-medium shadow-[0_0_10px_rgba(255,255,255,0.05)] border border-white/5" href="#">History</a>
+<a class="text-slate-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 size-2 bg-red-500 rounded-full border border-background-dark"></span>
+</button>
+<button class="hidden sm:flex items-center gap-2 cursor-pointer bg-primary hover:bg-blue-600 text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-[0_4px_14px_0_rgba(19,91,236,0.39)] transition-all transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>New Contribution</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white/10 cursor-pointer hover:border-primary/50 transition-colors" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHElwdI0TCVkDi2bu0K1u1ERwVgo4J_c-wlh8GjGolCnGKUCbyV_d81QdvXQVuP7TRwid8ceQCFHgaWk4HN5PK5GQTJWO2GKTof2By8He22zT8QViNfR-h57PKZdSzxlR4bsm-eGwDEDr1PsD8F_e-jRIw5t5TVLsd_7elKTbfzLINVvEOtiEJka3F3FG2zbGbojaYmoMgsLymGSoKosgKxQhRdz7hCNFeYAHadkm0FyLLFzJghCx_8GjrtrdLoTetRLW1QIcnAgDy");'>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex flex-col flex-1 px-4 md:px-10 lg:px-40 py-8 max-w-[1440px] mx-auto w-full">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-white text-3xl md:text-4xl font-black tracking-tight">Transaction History</h1>
+<p class="text-slate-400 text-base font-normal">Review your past contributions and payment status.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg glass-panel text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export CSV
+                    </button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Total Contributed -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/30 transition-all duration-500"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium uppercase tracking-wider">Total Contributed</span>
+</div>
+<div>
+<p class="text-white text-3xl font-bold tracking-tight">₦450,000</p>
+<p class="text-emerald-400 text-sm font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                                +12% vs last month
+                            </p>
+</div>
+</div>
+</div>
+<!-- Cycle Goal -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl group-hover:bg-purple-500/30 transition-all duration-500"></div>
+<div class="flex flex-col gap-4 relative z-10 w-full">
+<div class="flex justify-between items-center w-full">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+<span class="text-sm font-medium uppercase tracking-wider">Current Cycle</span>
+</div>
+<span class="text-white font-bold">50%</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<p class="text-white text-2xl font-bold tracking-tight">₦5,000</p>
+<p class="text-slate-500 text-sm">/ ₦10,000</p>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-slate-700/50 rounded-full h-2 mt-3 overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-purple-500 h-2 rounded-full w-1/2 shadow-[0_0_10px_rgba(19,91,236,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Success Rate -->
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all duration-500"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-sm font-medium uppercase tracking-wider">Success Rate</span>
+</div>
+<div>
+<p class="text-white text-3xl font-bold tracking-tight">98%</p>
+<p class="text-slate-400 text-sm font-medium mt-1">2 failed attempts</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-lg bg-primary/20 text-primary border border-primary/30 text-sm font-semibold hover:bg-primary/30 transition-all">
+                        All Transactions
+                    </button>
+<button class="px-4 py-2 rounded-lg glass-panel text-slate-300 border border-white/5 text-sm font-medium hover:bg-white/5 hover:text-white transition-all">
+                        Successful
+                    </button>
+<button class="px-4 py-2 rounded-lg glass-panel text-slate-300 border border-white/5 text-sm font-medium hover:bg-white/5 hover:text-white transition-all">
+                        Pending
+                    </button>
+<button class="px-4 py-2 rounded-lg glass-panel text-slate-300 border border-white/5 text-sm font-medium hover:bg-white/5 hover:text-white transition-all">
+                        Failed
+                    </button>
+</div>
+<div class="relative group w-full sm:w-auto">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="w-full sm:w-64 bg-[#0f1520]/50 border border-white/10 text-white text-sm rounded-lg block pl-10 p-2.5 focus:ring-primary focus:border-primary placeholder-slate-600 focus:outline-none transition-all" placeholder="Search by Reference ID..." type="text"/>
+</div>
+</div>
+<!-- Transaction Table -->
+<div class="w-full overflow-hidden rounded-xl glass-panel border border-white/10 shadow-2xl">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white/5 border-b border-white/5">
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400 w-[200px]">Date/Time</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Reference ID</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Type</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400 text-right">Amount (₦)</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400 text-center">Status</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Oct 24, 2023</span>
+<span class="text-xs text-slate-500">10:42 AM</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="text-sm font-mono text-slate-300 bg-white/5 px-2 py-1 rounded">#RE-2023-8842</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]"></div>
+<span class="text-sm text-slate-300">Weekly Offering</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="text-sm font-bold text-white tracking-wide">₦5,000.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Successful
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-500 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Oct 17, 2023</span>
+<span class="text-xs text-slate-500">09:15 AM</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="text-sm font-mono text-slate-300 bg-white/5 px-2 py-1 rounded">#RE-2023-8830</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.5)]"></div>
+<span class="text-sm text-slate-300">Tithe</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="text-sm font-bold text-white tracking-wide">₦50,000.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Successful
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-500 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Oct 10, 2023</span>
+<span class="text-xs text-slate-500">10:30 AM</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="text-sm font-mono text-slate-300 bg-white/5 px-2 py-1 rounded">#RE-2023-8815</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]"></div>
+<span class="text-sm text-slate-300">Weekly Offering</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="text-sm font-bold text-white tracking-wide">₦5,000.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_10px_rgba(251,191,36,0.1)]">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-500 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Oct 03, 2023</span>
+<span class="text-xs text-slate-500">11:00 AM</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="text-sm font-mono text-slate-300 bg-white/5 px-2 py-1 rounded">#RE-2023-8801</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.5)]"></div>
+<span class="text-sm text-slate-300">Seed Faith</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="text-sm font-bold text-white tracking-wide">₦20,000.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Successful
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-500 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Sep 26, 2023</span>
+<span class="text-xs text-slate-500">10:45 AM</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="text-sm font-mono text-slate-300 bg-white/5 px-2 py-1 rounded">#RE-2023-8790</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]"></div>
+<span class="text-sm text-slate-300">Weekly Offering</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="text-sm font-bold text-white tracking-wide">₦5,000.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20 shadow-[0_0_10px_rgba(248,113,113,0.1)]">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                                        Failed
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-500 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 border-t border-white/5 bg-white/[0.01]">
+<span class="text-sm text-slate-400">Showing <span class="text-white font-medium">1-5</span> of <span class="text-white font-medium">124</span></span>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-white/5 text-slate-400 hover:text-white hover:bg-white/5 disabled:opacity-50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg border border-white/5 text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

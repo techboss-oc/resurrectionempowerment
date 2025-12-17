@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us - Resurrection Empowerment</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#36e27b",   // Neon Green
+              "secondary": "#3b82f6", // Neon Blue
+              "accent": "#0ea5e9",    // Sky Blue
+              "background-light": "#f0f9ff",
+              "background-dark": "#020617", // Deep Blue/Black
+              "glass-border": "rgba(255, 255, 255, 0.08)",
+              "glass-surface": "rgba(255, 255, 255, 0.03)",
+            },
+            fontFamily: {
+              "display": ["Spline Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+            backgroundImage: {
+              'glow-gradient': 'radial-gradient(circle at center, rgba(54, 226, 123, 0.15) 0%, rgba(2, 6, 23, 0) 70%)',
+              'blue-glow': 'radial-gradient(circle at top right, rgba(59, 130, 246, 0.25) 0%, rgba(2, 6, 23, 0) 60%)',
+              'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #020617 0deg, #1e3a8a 180deg, #020617 360deg)',
+            },
+            animation: {
+                'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-20px)' },
+                }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+        .neon-border-green {
+             box-shadow: 0 0 15px rgba(54, 226, 123, 0.2);
+             border-color: rgba(54, 226, 123, 0.3);
+        }
+        .neon-border-blue {
+             box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+             border-color: rgba(59, 130, 246, 0.3);
+        }html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden relative selection:bg-secondary selection:text-white">
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-blue-glow rounded-full blur-[100px] opacity-70"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-glow-gradient rounded-full blur-[100px] opacity-60"></div>
+<div class="absolute top-[40%] left-[20%] w-[30%] h-[30%] bg-secondary/10 rounded-full blur-[80px]"></div>
+</div>
+<div class="relative flex flex-col min-h-screen">
+<header class="sticky top-0 z-50 glass-card border-b-0 border-b-glass-border">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-xl bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-white text-2xl">all_inclusive</span>
+</div>
+<h2 class="text-white text-lg font-bold tracking-tight">Resurrection <span class="text-primary">Empowerment</span></h2>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-white/70 hover:text-secondary transition-colors text-sm font-medium" href="#">Home</a>
+<a class="text-white text-sm font-bold border-b-2 border-secondary pb-1" href="#">About Us</a>
+<a class="text-white/70 hover:text-secondary transition-colors text-sm font-medium" href="#">How It Works</a>
+<a class="text-white/70 hover:text-secondary transition-colors text-sm font-medium" href="#">Login</a>
+</nav>
+<button class="hidden md:flex bg-gradient-to-r from-secondary to-blue-600 hover:to-blue-500 transition-all text-white font-bold py-2.5 px-6 rounded-full text-sm shadow-lg shadow-secondary/25">
+                        Join the Movement
+                    </button>
+<div class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32 px-4">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="flex flex-col gap-6 relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 w-fit backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary text-sm">rocket_launch</span>
+<span class="text-secondary text-xs font-bold uppercase tracking-wider">The Future of Ajo is Here</span>
+</div>
+<h1 class="text-5xl lg:text-7xl font-black leading-tight tracking-tight text-white">
+                                Resurrecting <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-blue-400 to-primary text-glow">Financial Dreams</span>
+</h1>
+<p class="text-lg text-gray-400 max-w-xl leading-relaxed">
+                                Resurrection Empowerment is a digital sanctuary for your finances. We have reimagined the traditional Nigerian contribution system, infusing it with futuristic security and interest-based growth to empower every member.
+                            </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-gradient-to-r from-secondary to-blue-600 hover:scale-105 text-white font-bold h-12 px-8 rounded-full transition-all shadow-lg shadow-secondary/25">
+                                    Start Contributing
+                                </button>
+<button class="glass-card hover:bg-white/5 text-white font-medium h-12 px-8 rounded-full border border-white/10 transition-all flex items-center gap-2 group">
+<span>Explore Our Mission</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative h-[450px] lg:h-[550px] w-full rounded-[2rem] overflow-hidden glass-card p-2 neon-border-blue animate-float">
+<div class="w-full h-full rounded-[1.5rem] bg-cover bg-center relative overflow-hidden" data-alt="Futuristic digital illustration representing financial growth and community connection" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsbjAyceHW_jBqZXs6VuFQveOvfWMTp0OAfrgq34RmdEGytSb3RB-opsfChhoI3n7iluXuVbt_AUhlkq6DCtehJF9M0Y8uFpIz2utW1w-nGDwVkR3OrWO81R_RqB4ZQmQMtMBO-YnIYYk1Z-Q0o3uUJRIhgMU7X2IhUv28xqsYvuuLzcBugbnDO_tQ3LXoCD0TK_K-mU5sONoGo9Xq63AYBphCYvcE7jstYMv7iKvA72aBSI7mqRkb1QlxrDyx0Z2LwRLtgdQgWqZ4');">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/10 mix-blend-overlay"></div>
+</div>
+<div class="absolute top-10 right-8 glass-card p-4 rounded-xl flex items-center gap-4 border-l-4 border-l-primary backdrop-blur-xl animate-pulse">
+<div class="bg-primary/20 p-2.5 rounded-full text-primary">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<div>
+<p class="text-[10px] text-gray-300 uppercase tracking-wide">Total Payouts</p>
+<p class="text-white font-bold text-lg">₦500M+</p>
+</div>
+</div>
+<div class="absolute bottom-10 left-8 glass-card p-4 rounded-xl flex items-center gap-4 border-l-4 border-l-secondary backdrop-blur-xl">
+<div class="bg-secondary/20 p-2.5 rounded-full text-secondary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div>
+<p class="text-[10px] text-gray-300 uppercase tracking-wide">Active Members</p>
+<p class="text-white font-bold text-lg">15,420</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 relative">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col gap-4 mb-16 text-center">
+<span class="text-primary font-bold tracking-widest text-sm uppercase">Who We Are</span>
+<h2 class="text-3xl lg:text-5xl font-bold text-white">Driven by Purpose</h2>
+<p class="text-gray-400 max-w-2xl mx-auto text-lg">We are not just a platform; we are a movement dedicated to the financial resurrection of the Nigerian people.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="glass-card p-12 rounded-[2.5rem] relative group overflow-hidden border border-primary/20 hover:border-primary/60 transition-colors duration-500">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div class="relative z-10 flex flex-col h-full justify-between gap-8">
+<div class="bg-gradient-to-br from-primary to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20 transform group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl">rocket</span>
+</div>
+<div>
+<h3 class="text-3xl font-bold text-white mb-4">Our Mission</h3>
+<p class="text-gray-300 leading-relaxed text-lg">
+                                        To empower every Nigerian by providing a secure, automated, and interest-yielding contribution platform. We exist to ensure your money doesn't just sit—it grows, works, and resurrects your financial possibilities.
+                                    </p>
+</div>
+</div>
+</div>
+<div class="glass-card p-12 rounded-[2.5rem] relative group overflow-hidden border border-secondary/20 hover:border-secondary/60 transition-colors duration-500">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-secondary/10 rounded-full blur-3xl group-hover:bg-secondary/20 transition-all"></div>
+<div class="relative z-10 flex flex-col h-full justify-between gap-8">
+<div class="bg-gradient-to-br from-secondary to-blue-700 w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-secondary/20 transform group-hover:-rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl">visibility</span>
+</div>
+<div>
+<h3 class="text-3xl font-bold text-white mb-4">Our Vision</h3>
+<p class="text-gray-300 leading-relaxed text-lg">
+                                        To become the leading digital cooperative in Africa, where community trust meets cutting-edge technology. We envision a future where financial exclusion is a myth and wealth creation is accessible to all.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 bg-background-dark relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="flex flex-col md:flex-row gap-16 items-start">
+<div class="md:w-1/3 sticky top-32">
+<h2 class="text-4xl lg:text-6xl font-black text-white mb-8 leading-tight">
+                                Values That <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Define Us</span>
+</h2>
+<p class="text-gray-400 mb-8 text-lg">
+                                Built on pillars of trust and innovation, our core values ensure that your journey to financial empowerment is safe, transparent, and rewarding.
+                            </p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 text-white">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>100% Transparent Ledger</span>
+</div>
+<div class="flex items-center gap-3 text-white">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span>Automated Payouts</span>
+</div>
+<div class="flex items-center gap-3 text-white">
+<span class="material-symbols-outlined text-accent">check_circle</span>
+<span>Community Driven</span>
+</div>
+</div>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="glass-card p-8 rounded-3xl border-t-4 border-t-primary hover:bg-white/5 transition-all hover:-translate-y-2">
+<div class="mb-6 text-primary bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Integrity</h3>
+<p class="text-gray-400 leading-relaxed">We operate with absolute honesty. Our digital ledgers are open, ensuring every Naira contributed is accounted for.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl border-t-4 border-t-secondary hover:bg-white/5 transition-all hover:-translate-y-2">
+<div class="mb-6 text-secondary bg-secondary/10 w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">trending_up</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Growth</h3>
+<p class="text-gray-400 leading-relaxed">We believe your money should work for you. Our interest-based model ensures your contribution yields returns.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl border-t-4 border-t-accent hover:bg-white/5 transition-all hover:-translate-y-2">
+<div class="mb-6 text-accent bg-accent/10 w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">diversity_3</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Community</h3>
+<p class="text-gray-400 leading-relaxed">Success is a collective effort. We foster a supportive ecosystem where members lift each other up.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl border-t-4 border-t-white hover:bg-white/5 transition-all hover:-translate-y-2">
+<div class="mb-6 text-white bg-white/10 w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Speed</h3>
+<p class="text-gray-400 leading-relaxed">In the digital age, waiting is obsolete. Enjoy instant payouts to your wallet immediately upon cycle completion.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 relative overflow-hidden">
+<div class="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-secondary/50 to-transparent hidden md:block"></div>
+<div class="max-w-4xl mx-auto relative z-10">
+<div class="text-center mb-20">
+<span class="text-secondary font-bold tracking-widest text-sm uppercase">The Resurrection Cycle</span>
+<h2 class="text-4xl font-bold text-white mt-3">Simple. Transparent. Rewarding.</h2>
+</div>
+<div class="flex flex-col gap-16">
+<div class="flex flex-col md:flex-row gap-8 items-center group">
+<div class="flex-1 md:text-right order-2 md:order-1">
+<h3 class="text-2xl font-bold text-white group-hover:text-secondary transition-colors">Digital Contribution</h3>
+<p class="text-gray-400 mt-2">Join a verified circle and make weekly deposits securely via our app using Naira.</p>
+</div>
+<div class="relative flex items-center justify-center order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center text-white shadow-[0_0_30px_rgba(59,130,246,0.6)] z-10 border-4 border-background-dark">
+<span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+</div>
+</div>
+<div class="flex-1 order-3 hidden md:block"></div>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-center group">
+<div class="flex-1 hidden md:block order-1"></div>
+<div class="relative flex items-center justify-center order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-background-dark border-2 border-primary flex items-center justify-center text-primary z-10 shadow-[0_0_30px_rgba(54,226,123,0.3)] group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-2xl">monitoring</span>
+</div>
+</div>
+<div class="flex-1 order-2 md:order-3">
+<h3 class="text-2xl font-bold text-white group-hover:text-primary transition-colors">Interest Accumulation</h3>
+<p class="text-gray-400 mt-2">Your funds don't sleep. While pooled, they generate interest through low-risk instruments.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-center group">
+<div class="flex-1 md:text-right order-2 md:order-1">
+<h3 class="text-2xl font-bold text-white group-hover:text-accent transition-colors">Resurrection Payout</h3>
+<p class="text-gray-400 mt-2">Receive your lump sum plus earned interest. Use it to start a business, pay fees, or reinvest.</p>
+</div>
+<div class="relative flex items-center justify-center order-1 md:order-2">
+<div class="w-16 h-16 rounded-full bg-background-dark border-2 border-accent flex items-center justify-center text-accent z-10 shadow-[0_0_30px_rgba(14,165,233,0.3)] group-hover:bg-accent group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">payments</span>
+</div>
+</div>
+<div class="flex-1 order-3 hidden md:block"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 bg-gradient-to-b from-background-dark to-[#050914]">
+<div class="max-w-7xl mx-auto text-center">
+<h2 class="text-3xl font-bold text-white mb-16">The Minds Behind the Movement</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+<div class="flex flex-col items-center gap-5 group">
+<div class="w-40 h-40 rounded-full overflow-hidden border-2 border-glass-border group-hover:border-secondary transition-colors relative shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Portrait of a woman looking professionally at the camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGi1_zwhPSpIueFe9raJ94yiZi6mgcFF_df8e7soKnMZhJx64ySsCn91MpgpoqbUunPSsod6dC38R3rZQCYN4J1KFdVgKg61CU7imyJ7wL_GlQ6Ku8VwYKb5y0ZSCliPv2wZgO-FhItvjFz4kCG0k6xlCPRBK14PWlMGdzDB5pB2-YwGWawqmO7poWZtYcR0WA9ir4YBayX2RvWlLJq2IjjIyeFt6EgkGOBgHTsSHF9C8h6OhchCn9DKFwZaupddXwBGKP5OJZWJ_e"/>
+<div class="absolute inset-0 bg-secondary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl">link</span>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold text-lg">Amara Okafor</h4>
+<p class="text-secondary text-sm font-medium">CEO &amp; Founder</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-5 group">
+<div class="w-40 h-40 rounded-full overflow-hidden border-2 border-glass-border group-hover:border-primary transition-colors relative shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Portrait of a man in a suit looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7i7zHto8xCinDXhHQK5rYvWR0nRmPptf-JdtMxm0QgITQezYqo42VVmASLZ_4MAlqpCsYrg2WdH2T7v914KH9nqMUTsvmTQ9rzw_waNzbwezi3biRcq34x1_ASthEXqDwwrpmt5Pna6b2M87SNZWREGwqs5Ovh7roKTb_0H45LGkK9QJaFhfmi7xm3IQouDvPTiNtHALzjnkhGsUDSIR5rzfEE84XCy40ZjekD-B2ZDDeLCkha8oG2gCU00vwypSD-AUG_d8QUpMw"/>
+<div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl">link</span>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold text-lg">Tunde Balogun</h4>
+<p class="text-primary text-sm font-medium">CTO</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-5 group">
+<div class="w-40 h-40 rounded-full overflow-hidden border-2 border-glass-border group-hover:border-secondary transition-colors relative shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Portrait of a woman smiling in business attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKQLL8SANRmBqSy-7_PUfWIn4Q8NN05w7Zwjkt2INNfZffrblz4l4eHazPR6D66odlukV53b7xj3K4EAPYDAGMyWZMQsPoCav30qzq7e6Qw5O2ggWbKE_MG9iuZLZimjRECCraRCov8eN_bogJZREimlOQdDZ4AZl9GA2mPIF3Dj2dp77Tww5pMtrF1cZmST1tMOjHKSrk2fHHJM5dvqzkZtZzhawCId-4UT-9JeBlmRZCzkz_KyTImIqqfzjg5iTMpV67-ivfOeUQ"/>
+<div class="absolute inset-0 bg-secondary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl">link</span>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold text-lg">Zainab Ahmed</h4>
+<p class="text-secondary text-sm font-medium">Head of Finance</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-5 group">
+<div class="w-40 h-40 rounded-full overflow-hidden border-2 border-glass-border group-hover:border-accent transition-colors relative shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Portrait of a man with glasses smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADZ_GL1IKA9g-BBwts0z2Al-Tt_D9Gu60gi1FbkZsFblhYDOSBr6KiWV-SMDqbBJTGKcaPydzWV7Gbb_HUgC7d7zLNJBv4CE6JB4KxsGYrY0m5S1BcQXV-pjffTJKK72oiaH-BW4OpwkL7kSsa4xYR3fHGdFJ6ZXTiMe9pgDCD4r2jPTJkPp68LtaO5jT3-nhUKZLwUBQQLSMJJDv0EG9okF935omeEDBqxx11eyXLgIEo6L38FQebNFNRtT-rvqgZapH-ym-ohiRQ"/>
+<div class="absolute inset-0 bg-accent/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl">link</span>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold text-lg">David Okon</h4>
+<p class="text-accent text-sm font-medium">Product Lead</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#020617] border-t border-glass-border pt-16 pb-8 px-4">
+<div class="max-w-7xl mx-auto">
+<div class="glass-card rounded-[3rem] p-12 text-center relative overflow-hidden mb-16 neon-border-green">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-secondary/10 to-primary/10 z-0"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<h2 class="text-3xl md:text-5xl font-black text-white">Ready to Resurrect Your Finances?</h2>
+<p class="text-gray-400 max-w-xl text-lg">Join thousands of Nigerians building wealth securely. Your future self will thank you for taking this step today.</p>
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center mt-4">
+<button class="bg-primary hover:bg-green-400 text-background-dark font-bold h-14 px-8 rounded-full text-lg shadow-lg shadow-primary/20 transition-all transform hover:scale-105">
+                                Create Free Account
+                            </button>
+<button class="bg-transparent hover:bg-white/5 text-white border border-white/20 font-bold h-14 px-8 rounded-full text-lg transition-all">
+                                Contact Support
+                            </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 border-t border-white/5 pt-8">
+<div class="flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">all_inclusive</span>
+</div>
+<span class="font-bold">Resurrection Empowerment</span>
+</div>
+<div class="text-gray-500 text-sm">
+                        © 2024 Resurrection Empowerment. All rights reserved.
+                    </div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-secondary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">mail</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-secondary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-secondary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">chat</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

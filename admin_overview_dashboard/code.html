@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resurrection Empowerment - Admin Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#1e293b", // Adjusted for contrast
+                        "border-dark": "#232f48",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232f48; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="flex w-72 flex-col bg-[#111722] border-r border-[#232f48] shrink-0 h-full">
+<div class="flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 bg-primary flex items-center justify-center text-white font-bold" data-alt="Resurrection Empowerment Logo Placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFwdSAjYUO7NWDn75hfFnoFz0KNzX3k1mUIipQAaECHbQPPuMeIweyw2uwMlEaZ25m4wnPBU0Q5yz0sNWuLvRUmtDdF2kT8mDDNmbwc1v6ELoD4VB0nVsFFSi7V7G3itnlqpqk1Bxpe5CiQEYn0USGTdx172DvX85ClcdngEUSpzZQlDxMtP3QKE9NfcK_yDoV4a1A1Ka36qh8MS2YkQ27kY_Xus3msi6e8EfFuLYlZE7nmmKfwcFBN-IcVOYBJXfutgEoibH0SRfn");'>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-tight">Resurrection Empowerment</h1>
+<p class="text-[#92a4c9] text-xs font-normal">Admin Console</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92a4c9] hover:bg-[#232f48] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92a4c9] hover:bg-[#232f48] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Contribution Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92a4c9] hover:bg-[#232f48] hover:text-white transition-colors" href="#">
+<div class="flex flex-1 items-center gap-3">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-sm font-medium">KYC Requests</span>
+</div>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92a4c9] hover:bg-[#232f48] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Financial Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92a4c9] hover:bg-[#232f48] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom User Info -->
+<div class="flex items-center gap-3 px-3 py-3 mt-auto rounded-lg hover:bg-[#232f48] cursor-pointer">
+<div class="size-8 rounded-full bg-slate-600 bg-center bg-cover" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDI_fyXnISv7gL97hdh_HN7ILWjQHL5tmaCwpW5aoHHH_7paU4RO2dLntOgZ6n3bfiZTTLxzxVrCkzdek4EeJqowvkePVHyV4KOjsEtywQCfFspo9-Nfzxl3M5C7DwuGKhmhxbNhYfYEIiRH2N4ovB-JsRMIUFqnkP8uuMnN8G8R9VG63mjgC9kX1i7bjJKcQVeNGfA7sqXlVPSxcBT3HlXTg2DAzOdtCrOvDIyewkjuDric_gqdg04rM81lEVH55uiaB6Lzpv0Oa7j");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-medium">Alexander G.</p>
+<p class="text-[#92a4c9] text-xs">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-[#232f48] bg-[#111722]/95 backdrop-blur px-8 py-4 shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-white text-xl font-bold tracking-tight">Admin Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#92a4c9] text-[20px]">search</span>
+<input class="bg-[#232f48] border-none text-white text-sm rounded-lg pl-10 pr-4 py-2.5 w-64 focus:ring-2 focus:ring-primary placeholder-[#64748b]" placeholder="Search users, logs..." type="text"/>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center size-10 rounded-lg bg-[#232f48] text-[#92a4c9] hover:text-white hover:bg-[#334155] transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border-2 border-[#232f48]"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-[#232f48] text-[#92a4c9] hover:text-white hover:bg-[#334155] transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-8">
+<!-- KPI Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-[#1e293b] border border-[#232f48]">
+<div class="flex items-center justify-between">
+<p class="text-[#92a4c9] text-sm font-medium">Total Users</p>
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<p class="text-white text-2xl font-bold mt-1">12,450</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[#0bda5e] text-sm">trending_up</span>
+<p class="text-[#0bda5e] text-xs font-medium">+12% this week</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-[#1e293b] border border-[#232f48]">
+<div class="flex items-center justify-between">
+<p class="text-[#92a4c9] text-sm font-medium">Active Contributions</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<p class="text-white text-2xl font-bold mt-1">$452,000</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[#0bda5e] text-sm">trending_up</span>
+<p class="text-[#0bda5e] text-xs font-medium">+5% vs last week</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-[#1e293b] border border-[#232f48]">
+<div class="flex items-center justify-between">
+<p class="text-[#92a4c9] text-sm font-medium">Pending KYC</p>
+<span class="material-symbols-outlined text-primary">badge</span>
+</div>
+<p class="text-white text-2xl font-bold mt-1">45</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-orange-400 text-sm">priority_high</span>
+<p class="text-orange-400 text-xs font-medium">Needs Review</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-[#1e293b] border border-[#232f48]">
+<div class="flex items-center justify-between">
+<p class="text-[#92a4c9] text-sm font-medium">Total Volume</p>
+<span class="material-symbols-outlined text-primary">monitoring</span>
+</div>
+<p class="text-white text-2xl font-bold mt-1">$1.2M</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[#0bda5e] text-sm">trending_up</span>
+<p class="text-[#0bda5e] text-xs font-medium">+8% vs last month</p>
+</div>
+</div>
+</div>
+<!-- Main Chart Section -->
+<div class="rounded-xl bg-[#1e293b] border border-[#232f48] p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+<div>
+<h3 class="text-white text-lg font-bold">Weekly Contribution Inflow</h3>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-white text-3xl font-bold">$145,200</span>
+<span class="text-[#0bda5e] text-sm font-medium">+12.5%</span>
+</div>
+</div>
+<div class="flex bg-[#111722] rounded-lg p-1 self-start">
+<button class="px-4 py-1.5 rounded-md text-xs font-medium bg-[#232f48] text-white">1W</button>
+<button class="px-4 py-1.5 rounded-md text-xs font-medium text-[#92a4c9] hover:text-white">1M</button>
+<button class="px-4 py-1.5 rounded-md text-xs font-medium text-[#92a4c9] hover:text-white">6M</button>
+<button class="px-4 py-1.5 rounded-md text-xs font-medium text-[#92a4c9] hover:text-white">1Y</button>
+</div>
+</div>
+<div class="relative w-full h-[250px]">
+<!-- SVG Chart Implementation -->
+<svg class="w-full h-full overflow-visible" viewbox="0 0 1000 250">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#135bec" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#135bec" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#232f48" stroke-width="1" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#232f48" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="150" y2="150"></line>
+<line stroke="#232f48" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#232f48" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="50" y2="50"></line>
+<!-- Area Path -->
+<path d="M0,200 L0,160 C50,160 50,120 100,120 C150,120 150,180 200,180 C250,180 250,80 300,80 C350,80 350,140 400,140 C450,140 450,40 500,40 C550,40 550,110 600,110 C650,110 650,60 700,60 C750,60 750,130 800,130 C850,130 850,20 900,20 C950,20 950,90 1000,90 L1000,200 Z" fill="url(#chartGradient)"></path>
+<!-- Stroke Path -->
+<path d="M0,160 C50,160 50,120 100,120 C150,120 150,180 200,180 C250,180 250,80 300,80 C350,80 350,140 400,140 C450,140 450,40 500,40 C550,40 550,110 600,110 C650,110 650,60 700,60 C750,60 750,130 800,130 C850,130 850,20 900,20 C950,20 950,90 1000,90" fill="none" stroke="#135bec" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="300" cy="80" fill="#135bec" r="4" stroke="#fff" stroke-width="2"></circle>
+<circle cx="500" cy="40" fill="#135bec" r="4" stroke="#fff" stroke-width="2"></circle>
+<circle cx="900" cy="20" fill="#135bec" r="4" stroke="#fff" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between text-[#92a4c9] text-xs font-medium mt-4 px-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<!-- Bottom Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Recent Transactions Table -->
+<div class="lg:col-span-2 flex flex-col rounded-xl bg-[#1e293b] border border-[#232f48] overflow-hidden">
+<div class="flex items-center justify-between p-6 border-b border-[#232f48]">
+<h3 class="text-white text-lg font-bold">Recent Transactions</h3>
+<button class="text-primary text-sm font-bold hover:text-blue-400">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[#92a4c9] text-xs uppercase tracking-wider bg-[#111722]">
+<th class="px-6 py-4 font-semibold">User</th>
+<th class="px-6 py-4 font-semibold">Type</th>
+<th class="px-6 py-4 font-semibold">Date</th>
+<th class="px-6 py-4 font-semibold">Amount</th>
+<th class="px-6 py-4 font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#232f48] text-sm text-white">
+<tr class="hover:bg-[#232f48]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqWc0izoWdj3XYrvdfW1ttEjxt0rR3Xynsi6h0womMslT_9yol8eGd5mu5yOwbvauXhqfftUL9B82sTHU1cn6kF7j0lN3Tg2xZPrUr12xpRGAQpQswoZ4t9uJHBYxsS7V8k1Hb--HxZMgXxjCQR8aFY_drHvDy_ecRjFNgZka_zSfULiOn7Cdz-uvH2Q23Cbs3hwOw-qwBiYTbJLzp8BJEx953k7NX-R16eYzjnrsMMFNSGJ3NYakU07qEhwPuXvn0V5r5EeSbUGe0");'></div>
+<span class="font-medium">John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-[#92a4c9]">Weekly Contribution</td>
+<td class="px-6 py-4 text-[#92a4c9]">Oct 24, 2023</td>
+<td class="px-6 py-4 font-medium">$250.00</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500">
+                                                    Completed
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#232f48]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsoLustj9JZjZiE052F14yAZizwrzAYEBou4lqELT4ippH3LEw5CiOo-mDa-zej55M9OpDkpWPaeMZRWqKc6EPAziMnnrVLAxk2KsZCxyQzv345tyRMSVppAFdvfH5W0qTaO2CFIN0jE3Wtt7xj1_DjedaqODD3XLFMWZl_NHMPA5fNqkc6e3prJK_hZIKQ92XxPEnaai0udRCKWUm1jjj0AqizQ7leKhExQxG6bcfz8y9YYgzWbZr6qHoAQC_4PpZnm4uA01m2uEc");'></div>
+<span class="font-medium">Sarah Miller</span>
+</div>
+</td>
+<td class="px-6 py-4 text-[#92a4c9]">One-off Deposit</td>
+<td class="px-6 py-4 text-[#92a4c9]">Oct 24, 2023</td>
+<td class="px-6 py-4 font-medium">$1,200.00</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-500">
+                                                    Pending
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#232f48]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCenaG_Jlw-4oPl9vC23n8-PeNv8D4dmRAjQYG5N5QaIHIcVGlwqkq8n_ipr-4lnJP6k9OS2f5dn9i0z-_6HRsJOUKm2yE1559oz6sFTvddJbU7xr5mhoYkrU0W1c4-8p_oZIGalOnnkUxtPgHjvlCQUBczBu2XaAODnyXz34Em_52IdY_JawA_9gSVJ8vF8Iabk6eXV4YUifpLX182O9b23Lipv3TKqmsNpG0ztdYngFNqLmRzYc8WevnUCg1gymT5hS7sEvcSosIL");'></div>
+<span class="font-medium">Michael Johnson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-[#92a4c9]">Weekly Contribution</td>
+<td class="px-6 py-4 text-[#92a4c9]">Oct 23, 2023</td>
+<td class="px-6 py-4 font-medium">$150.00</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500">
+                                                    Completed
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#232f48]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHfo3YStGcm_BWiTN59ESROX-h353nNK295uSSSW3dZRVA0l6bXBziX8vH7MRVqcIDaVd5SbnbGeGFukCRJPAOH4JOXqfFMkHr-mwmwIJcVIjvCqs5jfLd9lYn6cqBxwtwU6sTUjgEQpiEV4pdR_GTiJzhgeb3vGWGHC4ZbjlKBNBw2Zh1v3atMeAgpCjuIR5tw8pi8LtHFhhwQXJ8s5LP_t_wFFtjM4TfbaEaDL8P4mEumvCuT0XQ3NOm5mrwYCLaOkWTtSCSeG76");'></div>
+<span class="font-medium">Emily White</span>
+</div>
+</td>
+<td class="px-6 py-4 text-[#92a4c9]">Withdrawal</td>
+<td class="px-6 py-4 text-[#92a4c9]">Oct 23, 2023</td>
+<td class="px-6 py-4 font-medium">-$500.00</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-500">
+                                                    Failed
+                                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Urgent KYC Tasks -->
+<div class="flex flex-col rounded-xl bg-[#1e293b] border border-[#232f48]">
+<div class="flex items-center justify-between p-6 border-b border-[#232f48]">
+<h3 class="text-white text-lg font-bold">Urgent KYC Tasks</h3>
+<div class="size-6 flex items-center justify-center rounded-full bg-red-500/20 text-red-500 text-xs font-bold">3</div>
+</div>
+<div class="flex flex-col p-4 gap-4">
+<!-- Task Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-[#111722] border border-[#232f48] hover:border-primary/50 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbRv1jWYwRSQNoj_B4XpE7UC7SoPG8Wi3BBz974_72E4kyvBvxY640vD38KISWvHSJbAoNvk-uOEHPkONdXkMDENPs_nYbQf6rnwl40ZiXa-FKdAxzWnAV6_Uqvn34gpXXj2SvnV5DZ0vTVzsbTbQSLw0jV_-RCpwvcDVPFF6wjQqwHawyyemkE2h3RJxzWcVU4wDA-eO-6OUu2blTk9uUyMRzZn2mWkhzaaXSxUC1J-MgeEIPVRVpmpDpT_L7Dn3QF3FF4kVjeZjM");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-bold">Alice Cooper</p>
+<p class="text-[#92a4c9] text-xs">ID Verification • 2m ago</p>
+</div>
+</div>
+<button class="text-primary text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+<!-- Task Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-[#111722] border border-[#232f48] hover:border-primary/50 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7q0Kw14QFEncoylqoimU4XdARIJXgQ6B3EbmeIoO5jYPZU1hVnBPtDKLp82fkQDqRQHrgspcFnvwcjEgcigCr3b_4K45vt6q15lf1O4Wnm9xL5ADmllvaooV_he22zG1fS5dRVfV-CXKiXbLB4lQ7RgcqtJjXNWeQ2IIdDiZ-k2zvZYzmBZsYfy0dGw9PYQKHD4C7KXGjiKlxK_-N4hZB_QcUDGaryc5zmtw0DOUFU41F6rZIB-EVnorNzTJVoe3Z23Bh9VaNcY74");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-bold">Robert Brown</p>
+<p class="text-[#92a4c9] text-xs">Proof of Address • 15m ago</p>
+</div>
+</div>
+<button class="text-primary text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+<!-- Task Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-[#111722] border border-[#232f48] hover:border-primary/50 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 bg-center bg-cover" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBexepc6OGZGDhTzj6JbswYyN1OoaaDJApcN9YOZHWqnhU3ycNMnaZ3PzwbXkcHjn3N4B1y5vdGDdj5QSEmBk_jVX7KtJYLvedYrX86yV54Uxmn57dwj3JlpRHpU99drB6Of73qOhPqFnS_ugIF32pg-N_5Ca1jwQ9pg9kBr3XFPZptbo0CkRXjpPZkREO-X9ZP5hqFayTtKdJm6mdw4HreLLFoKVhs4vF5sIHov3LRrXLjxP5Xl87JkQx-lJmcH4teV4VKzdxmsG7c");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-bold">Kevin Lee</p>
+<p class="text-[#92a4c9] text-xs">Passport Scan • 1h ago</p>
+</div>
+</div>
+<button class="text-primary text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</div>
+</div>
+<div class="p-4 mt-auto border-t border-[#232f48]">
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-blue-600 text-white text-sm font-bold transition-colors">
+                                    Go to KYC Dashboard
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

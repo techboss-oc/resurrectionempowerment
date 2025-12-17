@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FAQs - Resurrection Empowerment</title>
+<!-- Google Fonts: Spline Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#36e27b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#020617", // Deep blue/black for the premium feel
+                        "surface-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'glass-gradient': 'linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+                        'glow-gradient': 'radial-gradient(circle at center, rgba(54, 226, 123, 0.15) 0%, rgba(54, 226, 123, 0) 70%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155; 
+        }
+
+        /* Hide summary marker */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Smooth accordion animation trick */
+        details > summary ~ * {
+            animation: sweep .3s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary/30 selection:text-white">
+<!-- Ambient Background Glows -->
+<div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<!-- Navigation -->
+<header class="relative z-50 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+<div class="container mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-[20px] font-bold">all_inclusive</span>
+</div>
+<h1 class="text-white text-lg font-bold tracking-tight">Resurrection Empowerment</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Home</a>
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Wallet</a>
+<a class="text-sm font-medium text-white" href="#">FAQs</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex h-10 items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/10 transition-all">
+                    Login
+                </button>
+<button class="flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-bold text-background-dark hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(54,226,123,0.4)] transition-all">
+                    Sign Up
+                </button>
+</div>
+</div>
+</header>
+<main class="relative z-10 flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-20 pb-16 px-6">
+<div class="container mx-auto max-w-4xl text-center">
+<span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    24/7 Support Center
+                </span>
+<h2 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
+                    How can we <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">help you?</span>
+</h2>
+<p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+                    Everything you need to know about Resurrection Empowerment. Search specifically for answers on contributions, payouts, and security.
+                </p>
+<!-- Search Bar -->
+<div class="relative max-w-xl mx-auto group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-blue-500/50 rounded-full blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+<div class="relative flex items-center w-full h-14 rounded-full bg-[#0f172a] border border-white/10 focus-within:border-primary/50 shadow-xl overflow-hidden transition-all">
+<div class="pl-5 pr-3 text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full h-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 focus:outline-none text-base" placeholder="Search for 'Withdrawal', 'Interest rates'..." type="text"/>
+<button class="mr-2 rounded-full bg-white/10 p-2 text-white hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Layout -->
+<section class="container mx-auto px-6 pb-24">
+<div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
+<!-- Sidebar Navigation (Desktop) / Horizontal Scroll (Mobile) -->
+<aside class="lg:w-64 flex-shrink-0">
+<div class="sticky top-24">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 px-2">Categories</h3>
+<nav class="flex lg:flex-col gap-2 overflow-x-auto pb-4 lg:pb-0 scrollbar-hide">
+<button class="flex items-center gap-3 w-full rounded-xl bg-primary/10 border border-primary/20 px-4 py-3 text-left text-sm font-semibold text-primary transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+                                General
+                            </button>
+<button class="flex items-center gap-3 w-full rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10 px-4 py-3 text-left text-sm font-medium text-slate-400 hover:text-white transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                                Contributions
+                            </button>
+<button class="flex items-center gap-3 w-full rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10 px-4 py-3 text-left text-sm font-medium text-slate-400 hover:text-white transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                                Payouts &amp; ROI
+                            </button>
+<button class="flex items-center gap-3 w-full rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10 px-4 py-3 text-left text-sm font-medium text-slate-400 hover:text-white transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">shield_lock</span>
+                                Security
+                            </button>
+<button class="flex items-center gap-3 w-full rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10 px-4 py-3 text-left text-sm font-medium text-slate-400 hover:text-white transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+                                Account Settings
+                            </button>
+</nav>
+</div>
+</aside>
+<!-- FAQ Content -->
+<div class="flex-1 min-w-0">
+<div class="mb-10">
+<h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+<span class="w-2 h-8 rounded-full bg-primary block"></span>
+                            General Questions
+                        </h3>
+<!-- Accordion Group -->
+<div class="flex flex-col gap-4">
+<!-- Question 1 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm" open="">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">What is Resurrection Empowerment?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        Resurrection Empowerment is a digital-first cooperative contribution platform designed for Nigerians. We modernize the traditional "Ajo" or "Esusu" system by pooling funds to generate interest-based returns. Members contribute weekly, and payouts are automated directly to your Naira bank account with guaranteed ROI.
+                                    </p>
+</div>
+</details>
+<!-- Question 2 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">Is my money safe with this platform?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        Absolutely. We use bank-grade 256-bit encryption to secure all transactions and personal data. Your funds are held in insured trust accounts regulated by Nigerian financial authorities. We also employ multi-factor authentication (MFA) for all withdrawals to ensure only you have access to your funds.
+                                    </p>
+</div>
+</details>
+<!-- Question 3 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">How do I verify my account?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        To comply with KYC (Know Your Customer) regulations, you will need to provide your BVN (Bank Verification Number) and a valid government-issued ID (NIN, Driver's License, or International Passport). Verification is usually completed within 24 hours.
+                                    </p>
+</div>
+</details>
+</div>
+</div>
+<div class="mb-10">
+<h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+<span class="w-2 h-8 rounded-full bg-blue-500 block"></span>
+                            Contributions &amp; Payouts
+                        </h3>
+<div class="flex flex-col gap-4">
+<!-- Question 4 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">How is the weekly interest calculated?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        Interest is tiered based on your contribution plan. Standard plans earn up to 5% monthly, while Premium plans can earn up to 12%. The interest is compounded weekly and visible in your dashboard in real-time.
+                                    </p>
+</div>
+</details>
+<!-- Question 5 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">What payment methods do you accept?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        We accept direct bank transfers, USSD payments, and debit cards (Mastercard, Visa, Verve). You can also fund your wallet directly from any Nigerian bank app using your unique virtual account number provided upon signup.
+                                    </p>
+</div>
+</details>
+<!-- Question 6 -->
+<details class="group bg-glass-gradient border border-white/5 rounded-2xl open:bg-white/[0.03] open:border-primary/30 hover:border-white/10 transition-all duration-300 backdrop-blur-sm">
+<summary class="flex w-full cursor-pointer list-none items-center justify-between p-6">
+<span class="text-base md:text-lg font-semibold text-white group-hover:text-primary transition-colors">What happens if I miss a weekly contribution?</span>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-background-dark">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="px-6 pb-6 pt-0 text-slate-400 leading-relaxed border-t border-white/5 mt-2">
+<p class="pt-4">
+                                        We offer a 48-hour grace period for missed payments. If payment is not made within this window, a small penalty fee (0.5% of the contribution amount) may apply, and your payout eligibility date may be shifted by one week. Consistent defaults may lead to account downgrading.
+                                    </p>
+</div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="container mx-auto px-6 pb-16">
+<div class="relative overflow-hidden rounded-[2.5rem] bg-[#0f172a] border border-white/10 p-10 md:p-16 text-center">
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-primary/20 blur-[80px]"></div>
+<div class="absolute bottom-0 left-0 -mb-10 -ml-10 h-64 w-64 rounded-full bg-blue-600/20 blur-[80px]"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-white/5 border border-white/10 text-primary">
+<span class="material-symbols-outlined text-[32px]">support_agent</span>
+</div>
+<h2 class="text-3xl font-bold text-white md:text-4xl">Still stuck?</h2>
+<p class="max-w-xl text-slate-400">
+                        Can't find the answer you're looking for? Our dedicated support team is available 24/7 to assist you with any inquiries regarding your contributions or wallet.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-bold text-background-dark hover:bg-white transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">chat</span>
+                            Chat with Support
+                        </button>
+<button class="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-base font-bold text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined">mail</span>
+                            Send an Email
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-white/5 bg-[#020617] pt-12 pb-8">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-primary">all_inclusive</span>
+<span class="font-bold tracking-tight">Resurrection Empowerment</span>
+</div>
+<div class="flex gap-8 text-sm text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Policy</a>
+</div>
+</div>
+<div class="mt-8 text-center text-xs text-slate-600">
+                © 2023 Resurrection Empowerment. All rights reserved. Licensed by CBN.
+            </div>
+</div>
+</footer>
+</body></html>
